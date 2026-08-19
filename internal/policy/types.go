@@ -92,13 +92,13 @@ func overlap(aStart, aEnd, bStart, bEnd time.Time) bool {
 
 func recoveryMetadataDefaults(metadata map[string]string) map[string]string {
 	result := cloneMap(metadata)
-	legacyKeys := []string{"source", "schema"}
-	legacyValues := []string{"recovered", "2"}
-	for index, key := range legacyKeys {
-		if result[key] == "" {
-			result[key] = legacyValues[index]
+	defaults := [][2]string{{"source", "recovered"}, {"schema", "2"}, {"priority", "normal"}}
+	for _, entry := range defaults {
+		key, value := entry[0], entry[1]
+		if result[key] != "" {
+			continue
 		}
+		result[key] = value
 	}
-	delete(result, "priority")
 	return result
 }
